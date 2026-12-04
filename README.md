@@ -50,7 +50,9 @@ npm run dev
 
 ## 빌드와 배포
 
-이 저장소는 `main` 브랜치에 소스를, `gh-pages` 브랜치에 빌드 결과를 보관합니다. 업데이트할 때는 아래 명령으로 빌드를 확인한 뒤 `dist/`의 내용을 `gh-pages` 브랜치 루트에 게시하세요. 브랜치 루트의 `.nojekyll` 파일도 포함하세요.
+GitHub에서 `main` 브랜치의 파일을 수정하고 커밋하면 GitHub Actions가 타입 검사와 빌드를 실행합니다. 성공하면 새 버전이 같은 웹주소에 자동으로 게시됩니다. [배포 진행 상황 보기](https://github.com/junho3713/webmediafit/actions/workflows/pages.yml)
+
+컴퓨터에서 변경 사항을 미리 확인하려면 아래 명령을 사용하세요.
 
 ```sh
 npm run typecheck
