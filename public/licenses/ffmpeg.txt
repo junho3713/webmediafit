@@ -1,0 +1,8 @@
+FFmpeg.wasm single-thread core
+@ffmpeg/core 0.12.10 — GPL-2.0-or-later
+https://www.npmjs.com/package/@ffmpeg/core/v/0.12.10
+https://github.com/ffmpegwasm/ffmpeg.wasm
+
+The unmodified WebAssembly core is stored in consecutive parts and reassembled
+byte-for-byte in the browser. The build recipe and upstream sources are
+available in the ffmpeg.wasm repository. See COPYING.GPLv2 for the license.
