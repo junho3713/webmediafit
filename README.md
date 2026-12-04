@@ -1,5 +1,7 @@
 # 웹미디어핏
 
+[웹미디어핏 열기](https://junho3713.github.io/webmediafit/)
+
 홈페이지에 사용할 이미지와 동영상을 브라우저에서 일괄 최적화하는 한국어 도구입니다. 파일 선택과 드래그 앤 드롭은 기기에 있는 파일을 읽습니다. 변환·비교·ZIP 생성은 브라우저 메모리에서 이루어집니다. 글꼴, 스크립트, 동영상 엔진은 모두 같은 사이트에서 제공합니다.
 
 ## 실행
@@ -48,13 +50,15 @@ npm run dev
 
 ## 빌드와 배포
 
+이 저장소는 `main` 브랜치에 소스를, `gh-pages` 브랜치에 빌드 결과를 보관합니다. 업데이트할 때는 아래 명령으로 빌드를 확인한 뒤 `dist/`의 내용을 `gh-pages` 브랜치 루트에 게시하세요. 브랜치 루트의 `.nojekyll` 파일도 포함하세요.
+
 ```sh
 npm run typecheck
 npm run build
 npm run preview
 ```
 
-- 동봉된 `dist/`는 바로 배포할 수 있는 정적 파일입니다. Vercel·Cloudflare Pages에서 소스로 빌드할 때는 빌드 명령을 `npm run build`, 출력 디렉터리를 `dist`로 설정하세요.
+- 빌드한 `dist/`에는 바로 배포할 수 있는 정적 파일이 들어 있습니다. Vercel·Cloudflare Pages에서 소스로 빌드할 때는 빌드 명령을 `npm run build`, 출력 디렉터리를 `dist`로 설정하세요.
 - 개발 및 빌드 직전에 준비 스크립트가 설치된 `@ffmpeg/core`에서 엔진을 복사합니다. 약 30.7 MiB의 WASM을 최대 8 MiB 단위로 나누고 브라우저에서 원래 순서로 결합합니다. 첫 동영상 변환을 시작할 때만 엔진을 요청합니다.
 - `dist/`의 폴더 구조를 그대로 유지하세요. 상대 기준 경로를 사용해 도메인 루트와 하위 디렉터리 모두에 배포할 수 있습니다. HTTPS 또는 `localhost`에서 열어 주세요.
 - 서버 API, COOP/COEP 헤더, SharedArrayBuffer가 필요하지 않습니다. 자체 CSP를 운영한다면 같은 출처의 모듈 Worker, WASM 실행, 엔진 및 미리보기용 Blob URL을 허용해야 합니다.
